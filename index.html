@@ -105,7 +105,7 @@ addEventListener('popstate',e=>show(e.state&&e.state.s||'home',false));
 const h=location.hash.slice(1);if(h==='bh'||h==='bt'){history.replaceState({s:h},'','#'+h);show(h,false);}
 (function(){const b=document.getElementById('pyBtn');function set(on){document.body.classList.toggle('nopy',!on);b.textContent='Pinyin: '+(on?'Bật':'Tắt');b.classList.toggle('off',!on);try{localStorage.setItem('gy-pinyin',on?'1':'0');}catch(e){}}
 b.onclick=()=>set(document.body.classList.contains('nopy'));let s=null;try{s=localStorage.getItem('gy-pinyin');}catch(e){}if(s==='0')set(false);})();
-</script><div class="gy-pop" id="gyPop"><div class="in"><div style="font-size:34px">🔒</div><p id="gyPopT"></p><div class="bt"><button type="button" id="gyPopX">Đóng</button><a id="gyPopZ" href="https://zalo.me/0358840411" target="_blank" rel="noopener">Zalo Thầy</a></div></div></div><script src="gy-config.js?v=1"></script><script src="gy-auth.js?v=1"></script><script>
+</script><div class="gy-pop" id="gyPop"><div class="in"><div style="font-size:34px">🔒</div><p id="gyPopT"></p><div class="bt"><button type="button" id="gyPopX">Đóng</button><a id="gyPopZ" href="https://zalo.me/0358840411" target="_blank" rel="noopener">Zalo Thầy</a></div></div></div><script src="gy-config.js?v=1"></script><script src="gy-auth.js?v=2"></script><script>
 (function(){
 var FREE={L1:1},TOTAL=20,$=function(i){return document.getElementById(i)};
 function unit(h){var m=h.match(/Bai(\d+)-/);if(m)return 'L'+m[1];m=h.match(/ontap(\d)-|On-tap-tong-hop-(\d)\./);if(m)return ['T1_5','T6_10','T11_15','T16_20'][(+(m[1]||m[2]))-1];
