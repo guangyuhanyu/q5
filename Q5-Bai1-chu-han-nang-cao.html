@@ -138,7 +138,19 @@ let lastPos=-1;function mix(o){let r,n=0;do{r=shuffle(o);n++}while(r.findIndex(x
 const V=Object.fromEntries(D.vocab.map(v=>[v[0],v]));
 let zv=null;function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices();zv=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}
 if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick}
-function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[AB]：/g,""));u.lang="zh-CN";if(zv)u.voice=zv;u.rate=.8;speechSynthesis.speak(u)}
+/* Giọng AI: tra file mp3 theo chữ; thiếu file hoặc lỗi thì dùng giọng máy */
+const ND_AUD={"各种各样":"tu-001.mp3","打交道":"tu-002.mp3","自我介绍":"tu-003.mp3","性格":"tu-004.mp3","开朗":"tu-005.mp3","开玩笑":"tu-006.mp3","过头":"tu-007.mp3","加入":"tu-008.mp3","正式":"tu-009.mp3","人事":"tu-010.mp3","负责":"tu-011.mp3","派":"tu-012.mp3","接待":"tu-013.mp3","尽快":"tu-014.mp3","熟悉":"tu-015.mp3","进入":"tu-016.mp3","岗位":"tu-017.mp3","部门":"tu-018.mp3","报到":"tu-019.mp3","算":"tu-020.mp3","尽管":"tu-021.mp3","尽力":"tu-022.mp3","来着":"tu-023.mp3","适应":"tu-024.mp3","唯一":"tu-025.mp3","一下子":"tu-026.mp3","记住":"tu-027.mp3","面熟":"tu-028.mp3","印象":"tu-029.mp3","手续":"tu-030.mp3","瑞典":"tu-031.mp3","性格开朗":"nd-001.mp3","进入工作岗位":"nd-002.mp3","负责公司人事工作":"nd-003.mp3","慢慢就适应了":"nd-004.mp3","部门，部分，全部":"nd-006.mp3","报到，报名，报纸":"nd-007.mp3","手续，手机，手表":"nd-008.mp3","我喜欢交朋友，还爱开玩笑，有时候可能有点儿过头。":"nd-009.mp3","有什么问题或要求，尽管对我说，我一定尽力帮助大家。":"nd-010.mp3","常常觉得一个人面熟，却叫不出名字来。":"nd-011.mp3"};let ndA=null;
+function say(t){
+  if(ndA){try{ndA.pause()}catch(e){} ndA=null}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  const f=ND_AUD[String(t).replace(/\s+/g,"")];
+  if(!f){sayTTS(t);return}
+  const a=new Audio("audio/"+f);ndA=a;
+  const bad=()=>{if(ndA===a){ndA=null;sayTTS(t)}};
+  a.addEventListener("error",bad);
+  const p=a.play();if(p&&p.catch)p.catch(bad);
+}
+function sayTTS(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[AB]：/g,""));u.lang="zh-CN";if(zv)u.voice=zv;u.rate=.8;speechSynthesis.speak(u)}
 const KIND={lr:"trái – phải",tb:"trên – dưới",bl:"nửa bao (trái – dưới)",tl:"nửa bao (trên – trái)",full:"bao kín"};
 const hz=t=>`<span class="hz">${t}</span>`;
 const info=(h,p,m)=>{const v=V[h];p=p||(v&&v[1])||"";m=m||(v&&v[2])||"";return `${hz(h)}${p?` <span class="pyf">${p}</span>`:""}${m?` · <span class="vif">${m}</span>`:""}`};
